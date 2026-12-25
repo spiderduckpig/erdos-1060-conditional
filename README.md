@@ -4,7 +4,7 @@
 
 The prime-counting hypothesis remains open. A Lean formalization of the conditional argument is in progress.
 
-Write $\sigma(k)=\sum_{d\mid k}d$, $H(k)=k\sigma(k)$ and $f(n)=\#\{k\ge 1:H(k)=n\}$. All logarithms are natural. [Erdős problem 1060](https://www.erdosproblems.com/1060) asks whether, for every $\varepsilon>0$ and every sufficiently large $n$,
+Write $\sigma(k)=\sum_{d\mid k}d$ and $H(k)=k\sigma(k)$. Let $f(n)$ count the positive integers $k$ satisfying $H(k)=n$. All logarithms are natural. [Erdős problem 1060](https://www.erdosproblems.com/1060) asks whether, for every $\varepsilon\gt 0$ and every sufficiently large $n$,
 
 $$
 f(n)\le \exp\left(\varepsilon\frac{\log n}{\log\log n}\right).
@@ -15,12 +15,12 @@ The stronger question asks for an upper bound by a fixed power of $\log n$.
 **Theorem.** Assume [Bateman–Horn](https://arxiv.org/abs/1807.08899) for the single admissible tuple of 60 integer polynomials constructed below. Then
 
 $$
-\limsup_{\substack{n\to\infty\\ f(n)>0}}
+\limsup_{n\to\infty,\ f(n)\ge 1}
 \frac{\log f(n)\log\log n}{\log n}
 \ \ge\ \frac{\log 2}{248}.
 $$
 
-Thus both proposed bounds fail under this hypothesis. In fact, if at least $X^\eta$ positive integers $s\le X$ give simultaneous prime values for arbitrarily large $X$, with $\eta>0$ fixed, the lower bound becomes $\eta\log 2/248$. Infinitely many such $s$ alone imply that $f$ is unbounded.
+Thus both proposed bounds fail under this hypothesis. In fact, if at least $X^\eta$ positive integers $s\le X$ give simultaneous prime values for arbitrarily large $X$, with $\eta\gt 0$ fixed, the lower bound becomes $\eta\log 2/248$. Infinitely many such $s$ alone imply that $f$ is unbounded.
 
 **Idea of the proof.** Each successful parameter gives two integers $U_s,V_s$ with different prime exponents. The key is to make the ratio $H(U_s)/H(V_s)$ independent of $s$. It can differ from one. For instance, two parameters with disjoint prime supports give $H(U_sV_t)=H(V_sU_t)$. With $m$ such parameters, keeping the number of $U$ choices fixed gives a binomial coefficient counting distinct solutions. The cost per parameter is at most $248\log X+O(1)$ in the logarithm of the target.
 
@@ -63,7 +63,7 @@ $$
 Each $c$ is a positive integer. The six further candidates are $R(p)/c$ for these six choices. Form
 
 $$
- A_L=x^5 y^5 v\,\frac{G(x)}{11}\frac{G(y)}{11},\qquad
+ A_L=x^5 y^5 v\cdot \frac{G(x)}{11}\frac{G(y)}{11},\qquad
  B_L=x^4 y^4 u j z \prod_{R,p}\frac{R(p)}{c}.
 $$
 
@@ -95,7 +95,14 @@ $$
  \quad z+1=\frac{x(y-t+1)}{L-1}.
 $$
 
-These give the factor $(L-4)^2(L-1)^2/4$ in the ratio and the first four quadratics with the specified signs. The other cancellations follow from
+In particular,
+
+$$
+ \frac{xyE(x)E(y)H(v)}{H(u)H(j)H(z)}
+ =\frac{(L-4)^2(L-1)^2}{4(x+t+1)(y-t+1)}.
+$$
+
+Multiplying by $(x+1)(y+1)$ accounts for the first four quadratics with the specified signs. For each $p=x,y$ the factor $H(G(p)/11)/G(p)$ equals $(G(p)+11)/11^2$. This supplies two of the three factors $R(p)$, and $\sigma(p^5)$ supplies $p^2+p+1$. To finish, use
 
 $$
  G(X)+11=(X^2-2X+3)(X^2+3X+4),\qquad
@@ -127,7 +134,7 @@ Use the following fixed integers $\lambda_i$, listed against the linear coeffici
 | 15 | −67 | 397147502904028909216 |
 | 16 | 65 | 739046354 |
 
-Set $\mu_i=\lambda_i-\Delta>0$. The remaining 32 prime candidates are
+Set $\mu_i=\lambda_i-\Delta\gt 0$. The remaining 32 prime candidates are
 
 $$
  P_i=F_{L_0,i}/\lambda_i,\qquad Q_i=F_{L_1,i}/\mu_i.
@@ -143,8 +150,8 @@ $$
 Form the final two integers
 
 $$
- U=A_{L_0}B_{L_1}\, Q_1 Q_2\prod_{i=3}^{16} P_i,\qquad
- V=B_{L_0}A_{L_1}\, P_1 P_2\prod_{i=3}^{16} Q_i.
+ U=A_{L_0}B_{L_1}\cdot Q_1 Q_2\prod_{i=3}^{16} P_i,\qquad
+ V=B_{L_0}A_{L_1}\cdot P_1 P_2\prod_{i=3}^{16} Q_i.
 $$
 
 Combining the ratios gives
@@ -170,7 +177,7 @@ With a compatible uv-managed Python already installed, add `--offline` after `ru
 For each candidate $N(w)/D$ use the numerator and denominator as given above, with $x,y$ written as integer polynomials in $w$. Let
 
 $$
- M=184!\,\mathrm{lcm}(D_1,\ldots,D_{60})^2,\quad
+ M=184!\cdot \mathrm{lcm}(D_1,\ldots,D_{60})^2,\quad
  w=w_0+M s ,
 $$
 
@@ -184,7 +191,7 @@ Irreducibility over the rationals is preserved by the invertible affine substitu
 
 ## From prime values to many solutions
 
-Suppose that for some $\eta>0$ and arbitrarily large $X$ at least $X^\eta$ integers $1\le s\le X$ make all sixty substituted polynomials prime. Discard finitely many $s$ so that the candidates are strictly increasing and pairwise distinct at each $s$. From the others one can retain $m\gg X^\eta$ with disjoint sets of prime values. Indeed any chosen $s$ conflicts with at most $60^2$ others, by the strict increase of each individual polynomial.
+Suppose that for some $\eta\gt 0$ and arbitrarily large $X$ at least $X^\eta$ integers $1\le s\le X$ make all sixty substituted polynomials prime. Discard finitely many $s$ so that the candidates are strictly increasing and pairwise distinct at each $s$. From the others one can retain $m\gg X^\eta$ with disjoint sets of prime values. Indeed any chosen $s$ conflicts with at most $60^2$ others, by the strict increase of each individual polynomial.
 
 Let $\rho$ denote the constant value of $H(U_s)/H(V_s)$ and let $S$ be the retained set. For each subset $T\subset S$ of size $\lfloor m/2\rfloor$, put
 
@@ -208,13 +215,13 @@ $$
  \end{aligned}
 $$
 
-Here $n\ge f(n)$ since every preimage divides $n$. Thus $n$ is unbounded and the limsup is at least $\eta\log2/248$. The Bateman–Horn asymptotic predicts $\gg X/(\log X)^{60}$ such $s$, allowing every $\eta<1$. This proves the conditional theorem. Even infinitude alone gives arbitrarily large $m$ and unbounded $f$ by the same disjoint selection and constant-ratio argument.
+Here $n\ge f(n)$ since every preimage divides $n$. Thus $n$ is unbounded and the limsup is at least $\eta\log2/248$. The Bateman–Horn asymptotic predicts $\gg X/(\log X)^{60}$ such $s$, allowing every $\eta\lt 1$. This proves the conditional theorem. Even infinitude alone gives arbitrarily large $m$ and unbounded $f$ by the same disjoint selection and constant-ratio argument.
 
 ## Primitive pairs
 
 The construction also gives primitive pairs in the sense of Moser, as defined in [Noppakaew and Pongsriiam, Example 7](https://cs.uwaterloo.ca/journals/JIS/VOL26/Pongsriiam/pong43.pdf). Here a pair is primitive if dividing both inputs by any common divisor greater than one destroys the equality. The familiar Mersenne-prime conditional construction uses powers of 2. In the present implication all input primes can be required to exceed any prescribed bound.
 
-Take an even number $m$ of indices with disjoint prime supports, and pair every choice using $U$ at exactly half the indices with its complementary choice. Each common prime factor $p$ of the two products has exponents 5 and 4 in some order, because the only common bases inside a block are $x$ and $y$. The value $g_p=(p^4+p^3+p^2+p+1)/11$ is one of the prime candidates. If a common divisor greater than one divides both products, let $p$ be the largest prime in that divisor. In the quotient of the two $H$ values, changing the exponents at $p$ from 5 and 4 to $5-j,4-j$, with $1\le j\le4$, introduces a nonzero valuation at $g_p$. Indeed $\sigma(p^4)=11g_p$ occurs on only the original side with exponent 4, except when $j=1$, in which case it also occurs on the opposite side after the reduction and the effect doubles. All prime factors of $\sigma(q^a)$ for $a=0,1,2,3,5$ and $q\le p$ are at most $p^2+p+1<g_p$ for large $p$, by the elementary factorizations. The primes $g_q$ for all other changed bases are distinct from $g_p$. Hence no cancellation is possible. For this $n$ there are therefore at least $\tfrac12\binom{m}{m/2}$ unordered primitive pairs.
+Take an even number $m$ of indices with disjoint prime supports, and pair every choice using $U$ at exactly half the indices with its complementary choice. Each common prime factor $p$ of the two products has exponents 5 and 4 in some order, because the only common bases inside a block are $x$ and $y$. The value $g_p=(p^4+p^3+p^2+p+1)/11$ is one of the prime candidates. If a common divisor greater than one divides both products, let $p$ be the largest prime in that divisor. In the quotient of the two $H$ values, changing the exponents at $p$ from 5 and 4 to $5-j,4-j$, with $1\le j\le4$, introduces a nonzero valuation at $g_p$. Indeed $\sigma(p^4)=11g_p$ occurs on only the original side with exponent 4, except when $j=1$, in which case it also occurs on the opposite side after the reduction and the effect doubles. All prime factors of $\sigma(q^a)$ for $a=0,1,2,3,5$ and $q\le p$ are at most $p^2+p+1\lt g_p$ for large $p$, by the elementary factorizations. The primes $g_q$ for all other changed bases are distinct from $g_p$. Hence no cancellation is possible. For this $n$ there are therefore at least $\tfrac12\binom{m}{m/2}$ unordered primitive pairs.
 
 ## Related work
 
