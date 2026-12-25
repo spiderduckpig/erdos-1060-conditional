@@ -1,0 +1,6 @@
+[project]
+name = "erdos-1060-conditional"
+version = "0.1.0"
+description = "Exact certificate for a conditional lower bound in Erdős problem 1060"
+requires-python = ">=3.13"
+dependencies = []
