@@ -2,7 +2,7 @@
 
 **25 December 2026 · Conditional on one instance of the Bateman–Horn conjecture.**
 
-The prime-counting hypothesis remains open. A Lean formalization of the conditional argument is in progress.
+The prime-counting hypothesis remains open. The [Lean proof](https://github.com/spiderduckpig/erdos-1060-lean/tree/d2d6ae887e6930d9115d6980ce1487f8b807c705) of the main theorem and both variants passed [independent kernel checks](https://github.com/spiderduckpig/erdos-1060-lean/actions/runs/51865092137). The separate observation on primitive pairs appears only in this writeup.
 
 Write $\sigma(k)=\sum_{d\mid k}d$ and $H(k)=k\sigma(k)$. Let $f(n)$ count the positive integers $k$ satisfying $H(k)=n$. All logarithms are natural. [Erdős problem 1060](https://www.erdosproblems.com/1060) asks whether, for every $\varepsilon\gt 0$ and every sufficiently large $n$,
 
