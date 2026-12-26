@@ -1,8 +1,12 @@
-# A conditional disproof of the bounds in Erdős problem 1060
+# A conditional disproof of Erdős’s conjecture on the multiplicity of kσ(k) (Erdős problem 1060)
 
-**25 December 2026 · Conditional on one instance of the Bateman–Horn conjecture.**
+**Brian Yu · 25 December 2026**
 
-The prime-counting hypothesis remains open. The [Lean proof](https://github.com/spiderduckpig/erdos-1060-lean/tree/d2d6ae887e6930d9115d6980ce1487f8b807c705) of the main theorem and both variants passed [independent kernel checks](https://github.com/spiderduckpig/erdos-1060-lean/actions/runs/51865092137). The separate observation on primitive pairs appears only in this writeup.
+[Read the six-page paper](paper/erdos-1060.pdf) · [LaTeX source](paper/main.tex) · [Exact certificate](certificate.py) · [Lean proof](https://github.com/spiderduckpig/erdos-1060-lean/blob/d2d6ae887e6930d9115d6980ce1487f8b807c705/Solution.lean)
+
+**Conditional on one instance of the Bateman–Horn conjecture.**
+
+The prime-counting hypothesis remains open. The [Lean proof](https://github.com/spiderduckpig/erdos-1060-lean/tree/d2d6ae887e6930d9115d6980ce1487f8b807c705) of the main theorem and both variants passed [independent kernel checks](https://github.com/spiderduckpig/erdos-1060-lean/actions/runs/51865092137). The two primitive-pair corollaries are proved in Section 5 of the paper and are outside the Lean theorem.
 
 Write $\sigma(k)=\sum_{d\mid k}d$ and $H(k)=k\sigma(k)$. Let $f(n)$ count the positive integers $k$ satisfying $H(k)=n$. All logarithms are natural. [Erdős problem 1060](https://www.erdosproblems.com/1060) asks whether, for every $\varepsilon\gt 0$ and every sufficiently large $n$,
 
@@ -223,6 +227,10 @@ The construction also gives primitive pairs in the sense of Moser, as defined in
 
 Take an even number $m$ of indices with disjoint prime supports, and pair every choice using $U$ at exactly half the indices with its complementary choice. Each common prime factor $p$ of the two products has exponents 5 and 4 in some order, because the only common bases inside a block are $x$ and $y$. The value $g_p=(p^4+p^3+p^2+p+1)/11$ is one of the prime candidates. If a common divisor greater than one divides both products, let $p$ be the largest prime in that divisor. In the quotient of the two $H$ values, changing the exponents at $p$ from 5 and 4 to $5-j,4-j$, with $1\le j\le4$, introduces a nonzero valuation at $g_p$. Indeed $\sigma(p^4)=11g_p$ occurs on only the original side with exponent 4, except when $j=1$, in which case it also occurs on the opposite side after the reduction and the effect doubles. All prime factors of $\sigma(q^a)$ for $a=0,1,2,3,5$ and $q\le p$ are at most $p^2+p+1\lt g_p$ for large $p$, by the elementary factorizations. The primes $g_q$ for all other changed bases are distinct from $g_p$. Hence no cancellation is possible. For this $n$ there are therefore at least $\tfrac12\binom{m}{m/2}$ unordered primitive pairs.
 
+**Counting by input size.** Under the same Bateman–Horn lower bound, there are at least a constant times $N^{1/124}/(\log N)^{120}$ primitive pairs $a\lt b\le N$. Indeed, choose $m\gg X/(\log X)^{60}$ successful parameters up to $X$ with disjoint prime supports. Every two give a primitive pair $\{U_sV_t,V_sU_t\}$, whose combined support identifies those two parameters. Each input is at most $CX^{248}$ for a fixed $C$. Taking $X=\lfloor(N/C)^{1/248}\rfloor$ gives the claim. We can exclude any fixed finite set of primes from both inputs by dropping a fixed initial interval.
+
+[Jandhyala, Theorem 1](https://hexagonmath.org/abs/2612.07858v1) gives an unconditional upper bound for a larger class of pairs.
+
 ## Related work
 
 The [two-cycle argument in the cubres archive](https://github.com/cubres/erdos-1060-research/blob/c039361f47e67e10a4672e7259e03868ed093cce/research/erdos1060_audit_20260907/inputs/erdos1060_handoff/source/chapters/bh.tex) applies Bateman–Horn to $t^2+1$ and $t^2+t+1$. It explicitly distinguishes the cost of recording cycles in a graph from the number of solutions. Here the cancellation of all parameter-dependent factors in the ratio makes it possible to count actual preimages of a single target.
@@ -230,3 +238,9 @@ The [two-cycle argument in the cubres archive](https://github.com/cubres/erdos-1
 [Scott Duke Kominers, Remark 4.2](https://scottkom.com/assets/articles/Kominers_ksigmak.pdf) describes Mąkowski’s construction, which would give unbounded multiplicity if there are infinitely many Mersenne primes. See also R. K. Guy, *Unsolved Problems in Number Theory*, 3rd ed., B11, and [Noppakaew and Pongsriiam (2023), Example 7 and Theorem 12](https://cs.uwaterloo.ca/journals/JIS/VOL26/Pongsriiam/pong43.pdf) for primitive pairs and injectivity on squarefree inputs.
 
 On the upper-bound side, [Javi Lopez (23 December 2026), Theorem 1](https://github.com/Javilop/erdos-1060-divisor-fibers/blob/main/paper.pdf) gives the coefficient $0.249+o(1)$ multiplying $\log n/\log\log n$ in the exponent. The conditional lower bound here is compatible with that estimate.
+
+## Citation and license
+
+Brian Yu, *A conditional disproof of Erdős’s conjecture on the multiplicity of kσ(k) (Erdős problem 1060)*, 2026. [BibTeX](paper/cite.bib)
+
+The manuscript PDF and LaTeX source are distributed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

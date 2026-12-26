@@ -1,0 +1,518 @@
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage[a4paper,textwidth=158mm,textheight=238mm,centering,headsep=13pt]{geometry}
+\usepackage{xcolor}
+\definecolor{inkblue}{RGB}{19,61,94}
+\usepackage[unicode,colorlinks,allcolors=inkblue,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={A conditional disproof of Erd\H{o}s\textquoteright s conjecture on the multiplicity of k\unichar{963}(k) (Erd\H{o}s problem 1060)},
+ pdfauthor={Brian Yu},pdfsubject={Multiplicity of k times the sum of its divisors},
+ pdfkeywords={Erdos problem 1060, sum of divisors, Bateman-Horn conjecture, multiplicity},
+ pdfcreator={},pdfproducer={}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\llim}{\mathcal{L}}
+\newcommand{\E}{\mathcal{E}}
+\newcommand{\W}{\mathcal{W}}
+\DeclareMathOperator{\lcm}{lcm}
+\urlstyle{same}
+\allowdisplaybreaks[1]
+\frenchspacing
+\raggedbottom
+\begin{document}
+\title[The multiplicity of $k\sigma(k)$]{A conditional disproof of Erd\H{o}s's conjecture\\ on the multiplicity of $k\sigma(k)$ (Erd\H{o}s problem 1060)}
+\author{Brian Yu}
+\date{25 December 2026}
+\subjclass[2020]{Primary 11A25. Secondary 11N32, 11N37.}
+\keywords{Sum of divisors, multiplicity, Bateman--Horn conjecture}
+\begin{abstract}
+Let $f(n)$ count the positive integers $k$ with $k\sigma(k)=n$, where $\sigma$
+is the sum of divisors. Assuming the lower bound predicted by Bateman--Horn
+for one explicit family of sixty polynomials, we prove that
+$\limsup_{n\to\infty,\,f(n)>0}\log f(n)\log\log n/\log n\ge(\log 2)/248$.
+This would disprove both bounds in Erd\H{o}s problem 1060. The construction
+gives two inputs whose images have the same fixed ratio at every successful
+parameter. Choosing the first input at half the parameters produces a large
+set of equal images. The same hypothesis yields $\gg N^{1/124}/(\log N)^{120}$
+primitive pairs of distinct inputs up to $N$. The main multiplicity
+implication, including admissibility, is formalized in Lean. The
+prime-counting hypothesis remains open.
+\end{abstract}
+\maketitle
+
+\section{The two bounds}
+
+Write $H(k)=k\sigma(k)$ and $f(n)=\#\{k\ge1:H(k)=n\}$. Erd\H{o}s
+problem 1060 \cite{EP,Guy} asks whether
+\begin{equation}\label{eq:question}
+ f(n)\le\exp\!\left(o\!\left(\frac{\log n}{\log\log n}\right)\right)
+ \quad\text{and, more strongly, whether}\quad f(n)\ll(\log n)^C
+\end{equation}
+for some constant $C$. All logarithms are natural. Put
+\[
+ \llim=\limsup_{\substack{n\to\infty\\ f(n)>0}}
+          \frac{\log f(n)\log\log n}{\log n}.
+\]
+Call a family of distinct polynomials in $\Z[s]$ \emph{admissible} if each is
+irreducible over $\Q$ with positive degree and positive leading coefficient,
+and no prime divides their product at every integer.
+For such a family $\mathcal P$, let $g(X)$ count the integers $1\le s\le X$
+at which every member of $\mathcal P$ is prime.
+
+\begin{theorem}\label{thm:main}
+There is an explicit admissible family of sixty polynomials of degrees at
+most eight with the following properties.
+\begin{enumerate}
+\item If $g(X)\gg X/(\log X)^{60}$ for all sufficiently large $X$, then
+$\llim\ge(\log 2)/248$.
+\item If $g(X)\ge X^\eta$ for arbitrarily large $X$, for some fixed $\eta>0$,
+then $\llim\ge\eta(\log 2)/248$.
+\item If $g(X)$ is unbounded, then so is $f(n)$.
+\end{enumerate}
+\end{theorem}
+
+The first hypothesis is the lower bound in the Bateman--Horn prediction
+for this single family \cite{BH,survey}. Either of the first two conclusions
+contradicts both estimates in \eqref{eq:question}. The last conclusion is
+compatible with both. In particular, mere infinitude of simultaneous prime
+values would leave the growth question open.
+
+M\k{a}kowski's construction \cite[Remark 4.2]{Kominers} gives unbounded
+multiplicity assuming infinitely many Mersenne primes. An earlier use of
+Bateman--Horn \cite{cycles} bounds the cost of encoding cycles in a graph
+associated with $H$. To count actual preimages we cancel all parameter-dependent
+factors in a ratio of two images. Lopez \cite{Lopez} gives $\llim\le 0.249$.
+
+\section{A fixed ratio gives many equal images}
+
+Since $H$ is multiplicative, if
+$H(U_s)/H(V_s)=H(U_t)/H(V_t)$ and $\gcd(U_sV_s,U_tV_t)=1$, then
+\[
+ H(U_s V_t)=H(V_s U_t).
+\]
+The common ratio can be different from one. With more parameters we
+can use every subset of a given size.
+
+\begin{lemma}\label{lem:count}
+Let $P_1,\ldots,P_r$ be pairwise distinct integer polynomials of
+positive degree and positive leading coefficient. Let $a_i,b_i$ be
+nonnegative integers with $a_i\ne b_i$ for at least one $i$. Put
+\[
+ U_s=\prod_i P_i(s)^{a_i},\qquad V_s=\prod_i P_i(s)^{b_i},\qquad
+ D=\max\left\{\sum_i a_i\deg P_i,\sum_i b_i\deg P_i\right\}.
+\]
+Suppose $H(U_s)/H(V_s)=\rho$ is fixed whenever all $P_i(s)$ are
+distinct primes. If $g(X)\ge X^\eta$ for arbitrarily large $X$, with
+$\eta>0$, then $\llim\ge\eta(\log 2)/(2D)$. Infinitely many successful
+parameters suffice for unbounded $f$.
+\end{lemma}
+
+\begin{proof}
+Delete a fixed initial interval so that each polynomial is strictly
+increasing and the values at any one parameter are pairwise distinct.
+This is possible since each difference $P_i-P_j$ for $i\ne j$ has
+finitely many roots. Choose a successful $s$, then delete all $t$ for
+which $P_i(s)=P_j(t)$ for some $i,j$. Each ordered pair excludes at most
+one $t$, so at most $r^2$ parameters are deleted, including $s$. Iterating
+gives a set $S$ of size $m\ge(g(X)-O(1))/r^2$ with disjoint prime supports.
+
+Put $d=\lfloor m/2\rfloor$. For each $d$-element subset $T\subseteq S$ let
+\[
+ k_T=\prod_{s\in T} U_s\prod_{s\in S\setminus T}V_s.
+ \qquad\text{Then}\qquad
+ H(k_T)=\rho^d\prod_{s\in S}H(V_s)=:n .
+\]
+An index with $a_i\ne b_i$ recovers membership of every $s$ in $T$ from
+the exponent of $P_i(s)$ in $k_T$. Hence
+\begin{equation}\label{eq:many}
+ n\ge f(n)\ge\binom{m}{d}\ge\frac{2^m}{m+1},
+\end{equation}
+where the first inequality follows from $k\mid H(k)$. This already proves
+the assertion on unboundedness.
+
+For a prime $p$, $H(p^j)=p^j(1+p+\cdots+p^j)\le(j+1)p^{2j}$.
+Consequently each chosen image is at most a constant times $X^{2D}$.
+Along a sequence with $g(X)\ge X^\eta$ we therefore have
+\[
+ \log n\le m(2D\log X+O(1)),\qquad
+ \log\log n\ge \log m-O(1)\ge\eta\log X-O(1),
+\]
+the second estimate following from \eqref{eq:many}. Since
+$\log f(n)\ge m\log2-\log(m+1)$, the claimed lower bound follows.
+\end{proof}
+
+\section{Producing the constant ratio}
+
+Here is the cancellation that guides the construction. Suppose $F$ is a
+quadratic, $\Delta>0$, and $\lambda-\mu=\Delta$ with $\mu>0$. Whenever
+$P=F/\lambda$ and $Q=(F+\Delta)/\mu$ are primes, the equality
+$F+\lambda=F+\Delta+\mu$ gives
+\begin{equation}\label{eq:shift}
+ \frac{H(P)}{H(Q)}
+ =\frac{\mu^2}{\lambda^2}\frac{F}{F+\Delta}.
+\end{equation}
+We will obtain a product of sixteen quadratics with exponents $\pm1$. Changing
+one constant in the construction translates \emph{all sixteen} by the
+same $\Delta$, so \eqref{eq:shift} can remove them one at a time.
+
+\subsection{One block}
+Let $w$ be an integer and put $t=2w$. Use either $L=L_0=47288$ or
+$L=L_1=110648$. Define
+\[
+ x=\frac{t^2+t+L}{2},\quad y=\frac{t^2-t+L}{2},\quad
+ E(X)=X^2-X+1,\quad G(X)=X^4+X^3+X^2+X+1 .
+\]
+The first eight prime candidates, in order, are
+\begin{equation}\label{eq:eight}
+ x,\quad y,\quad v=\frac{E(x)+1}{2},\quad
+ \frac{G(x)}{11},\quad\frac{G(y)}{11},\quad
+ u=E(x),\quad j=\frac{E(x)+3}{L-4},\quad z=\frac{E(y)}{L-1}.
+\end{equation}
+For each row of the following table, take $p=x,y$ in that order. Set
+$e=1,-1$ respectively, and take $d=d_p$ from the row.
+\[
+\begin{array}{rrrr}
+\toprule
+ a & b & d_x & d_y\\
+\midrule
+ 1 &1&326&254\\
+ -2&3&243&397\\
+ 3 &4&186&66\\
+\bottomrule
+\end{array}
+\qquad\qquad
+\begin{aligned}
+ R(X)&=X^2+aX+b,\\
+ c&=\frac{d^4+(4L-1+4a)d^2+4a^2-16b}{16}.
+\end{aligned}
+\]
+Each $c$ is a positive integer. The six further candidates are $R(p)/c$.
+Products indexed by $(R,p)$ run over these six choices, with $c$ taking
+its corresponding value. Form
+\[
+ A_L=x^5y^5 v\,\frac{G(x)}{11}\frac{G(y)}{11},
+ \qquad B_L=x^4y^4 u j z\prod_{R,p}\frac{R(p)}{c}.
+\]
+Define the first four members of a list $F_{L,1},\ldots,F_{L,16}$ by
+\[
+ 2(x+1),\qquad 2(y+1),\qquad 2(x+t+1),\qquad 2(y-t+1).
+\]
+For each of the six choices above, append the two quadratics
+\begin{equation}\label{eq:factors}
+ t^2+(e+hd)t+L+a+(d^2+hed)/2,\qquad h=-1,+1
+\end{equation}
+in that order. Their product is $4(R(p)+c)$, as is seen by writing them as
+$2p+a+d^2/2\pm d(t+e/2)$ and using $2p=t^2+et+L$.
+
+\begin{lemma}\label{lem:block}
+Write $\epsilon_1=\epsilon_2=1$ and $\epsilon_i=-1$ for $3\le i\le16$.
+When the fourteen candidates in the block are distinct primes,
+\begin{equation}\label{eq:block}
+ \frac{H(A_L)}{H(B_L)}
+  = C_L^2 \prod_{i=1}^{16} F_{L,i}^{\epsilon_i},
+ \qquad C_L=\frac{(L-4)(L-1)}{2\cdot 11^2}\prod_{R,p}2c .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For $p=x,y$ the two adjacent powers contribute
+\[
+ \frac{H(p^5)}{H(p^4)}
+ =\frac{p(p+1)(p^2+p+1)E(p)}{G(p)} .
+\]
+The identities $u+1=2v$, $v+1=(L-4)j/2$ and
+\[
+ j+1=\frac{y(x+t+1)}{L-4},\qquad z+1=\frac{x(y-t+1)}{L-1}
+\]
+give
+\[
+ \frac{xy E(x)E(y)H(v)}{H(u)H(j)H(z)}
+ =\frac{(L-4)^2(L-1)^2}{4(x+t+1)(y-t+1)} .
+\]
+Multiplying by $(x+1)(y+1)$ accounts for the first four quadratics.
+For the remaining terms use
+\[
+ \frac{H(G(p)/11)}{G(p)}
+  =\frac{G(p)+11}{11^2}
+  =\frac{(p^2-2p+3)(p^2+3p+4)}{11^2}.
+\]
+This accounts for all three $R(p)$, including $p^2+p+1$ from the
+adjacent powers. The contribution of each numerator is
+$R(p)/H(R(p)/c)=c^2/(R(p)+c)$. By \eqref{eq:factors} this is $(2c)^2$
+divided by the two corresponding quadratics, proving \eqref{eq:block}.
+\end{proof}
+
+\subsection{Pairing the blocks}
+Put $\Delta=L_1-L_0=63360$. Each $F_{L,i}$ has coefficient one on $L$,
+so $F_{L_1,i}=F_{L_0,i}+\Delta$. Take the integers $\lambda_i$ from
+Table~\ref{tab:lambda} and put $\mu_i=\lambda_i-\Delta>0$. The last
+thirty-two prime candidates, ordered in pairs, are
+\[
+ P_i=F_{L_0,i}/\lambda_i,\qquad Q_i=F_{L_1,i}/\mu_i
+ \qquad(1\le i\le16).
+\]
+Set
+\begin{equation}\label{eq:uv}
+ U=A_{L_0} B_{L_1} Q_1 Q_2\prod_{i=3}^{16}P_i,\qquad
+ V=B_{L_0} A_{L_1} P_1 P_2\prod_{i=3}^{16}Q_i.
+\end{equation}
+If all sixty candidates are distinct primes, dividing the two instances
+of \eqref{eq:block} and applying \eqref{eq:shift} gives
+\begin{equation}\label{eq:rho}
+ \frac{H(U)}{H(V)}=
+ \left(\frac{C_{L_0}}{C_{L_1}}
+       \prod_{i=1}^{16}(\lambda_i/\mu_i)^{\epsilon_i}\right)^2.
+\end{equation}
+This is independent of $w$. The base $x$ for $L_0$ has exponents five and four.
+The degrees of $A_L,B_L$ in $w$ are $40,52$ respectively, and the last
+sixteen factors on each side have degree two. Thus $U$ and $V$ both have
+degree $40+52+32=124$.
+
+\begin{table}[ht]
+\centering
+\caption{Denominators in \eqref{eq:shift}. The column $b_i$ gives the
+coefficient of $t$ in $F_{L,i}$ as a check on the ordering.}\label{tab:lambda}
+\smallskip
+\small
+\begin{tabular}{@{}rrr@{\hspace{1.6em}}rrr@{}}
+\toprule
+$i$&$b_i$&$\lambda_i$&$i$&$b_i$&$\lambda_i$\\
+\midrule
+1&$1$&\texttt{7374909860} & 9&$-242$&\texttt{451505522047374859853943}\\
+2&$-1$&\texttt{1597960} & 10&$244$&\texttt{6939936}\\
+3&$3$&\texttt{14984845798288960} & 11&$-398$&\texttt{212623009726919}\\
+4&$-3$&\texttt{1056494390449660} & 12&$396$&\texttt{26927203987728}\\
+5&$-325$&\texttt{7891316493053200231982942} & 13&$-185$&\texttt{91148041259628626773826}\\
+6&$327$&\texttt{321027845688060} & 14&$187$&\texttt{110336}\\
+7&$-255$&\texttt{230272480137008832492} & 15&$-67$&\texttt{397147502904028909216}\\
+8&$253$&\texttt{7774070} & 16&$65$&\texttt{739046354}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{One admissible progression}\label{sec:local}
+
+View the sixty expressions as $N_i(w)/D_i$ in the order given above,
+first the $L_0$ block, then the $L_1$ block, then $P_1,Q_1,\ldots,P_{16},Q_{16}$.
+Use the displayed denominators without reducing fractions, so that
+$x=2w^2+w+L/2$ and $y=2w^2-w+L/2$ have denominator one. In particular
+$N_i\in\Z[w]$. Put
+\[
+ M=184!\,\lcm(D_1,\ldots,D_{60})^2,\qquad
+ \mathcal P_i(s)=\frac{N_i(w_0+Ms)}{D_i}
+ \quad(1\le i\le60),
+\]
+where $w_0$ is given in the appendix. We use $\mathcal P=\{\mathcal P_i\}$.
+
+\begin{proposition}\label{prop:local}
+The family $\mathcal P$ is admissible. It has $36$ members of degree two,
+$20$ of degree four, and $4$ of degree eight.
+\end{proposition}
+
+\begin{proof}
+Let $h_i$ be the positive gcd of the coefficients of $N_i$, and
+$n_i=N_i/h_i$. The finite checks, with data and a reproduction procedure
+in the appendix, are as follows.
+\begin{enumerate}
+\item The $n_i$ are distinct with positive leading coefficients, and
+$h_i\mid D_i$. Each $n_i$ has an irreducible reduction of the same degree.
+\item For every $i$,
+\begin{equation}\label{eq:units}
+ D_i\mid N_i(w_0),\qquad \gcd\bigl(N_i(w_0)/D_i,M\bigr)=1 .
+\end{equation}
+\end{enumerate}
+The first check gives irreducibility over $\Q$ by Gauss's lemma.
+The distinct primitive parts rule out proportional pairs. Both properties
+survive the invertible affine substitution. The degree counts follow by
+inspection and give total degree $184$.
+
+Every nonconstant coefficient of $\mathcal P_i$ is an integer multiple of
+$M/D_i$. By \eqref{eq:units} the constant term is integral too. For a prime
+$\ell\mid M$, the choice $s=0$ gives a unit in every row.
+For $\ell\nmid M$, all $D_i$ and $h_i$ are units modulo $\ell$. Thus the
+product of the $\mathcal P_i$ is nonzero as a polynomial modulo $\ell$, since
+each $n_i$ is primitive and the affine substitution remains invertible.
+Its degree is at most $184<\ell$, so some residue avoids all its roots.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Apply Lemma~\ref{lem:count} to the polynomials of
+Proposition~\ref{prop:local} and the exponents of \eqref{eq:uv}.
+Equation~\eqref{eq:rho} supplies the fixed ratio, and $D=124$.
+This proves the second and third assertions. The first hypothesis
+implies the second for every $\eta\in(0,1)$. Let $\eta$ tend to one.
+\end{proof}
+
+\section{Primitive pairs}
+
+Moser asked whether there are infinitely many primitive solutions of
+$H(a)=H(b)$ \cite[B11]{Guy}. Following \cite[Example 7]{NP}, call a pair $a\ne b$ with $H(a)=H(b)$
+\emph{primitive} if $H(a/r)\ne H(b/r)$ for every common divisor $r>1$.
+
+\begin{corollary}\label{cor:primitive}
+Suppose there are infinitely many simultaneous prime values of $\mathcal P$.
+For every positive even $m$ and every $Y$ there is a single target $n$
+with at least $\tfrac12\binom{m}{m/2}$ unordered primitive pairs of
+preimages. Every prime dividing either input of any pair exceeds $Y$.
+\end{corollary}
+
+\begin{proof}
+Choose $m$ parameters as in Lemma~\ref{lem:count}, making every prime
+sufficiently large and greater than $Y$. Pair $k_T$ with $k_{S\setminus T}$
+for each $T$ of size $m/2$. The only bases in both inputs
+are the $x,y$ in each block. Each has exponents five and four in some
+order, and for each such base $p$ the number $g_p=G(p)/11$ is a prime
+candidate. All these $g_p$ are distinct.
+
+If $r>1$ divides both inputs, let $p$ be its largest prime factor,
+and let $j$ be the exponent of $p$ in $r$. Orient the pair so the exponents
+at $p$ are $5,4$. On dividing both inputs by $r$, the factors $p^j$
+cancel from the ratio of images. The change from the divisor sums at $p$
+multiplies the ratio by
+\[
+ \frac{\sigma(p^{5-j})\sigma(p^4)}
+      {\sigma(p^5)\sigma(p^{4-j})},\qquad 1\le j\le4.
+\]
+Its $g_p$-adic valuation is two for $j=1$ and one otherwise. Indeed
+$\sigma(p^4)=11g_p$, and for $q\le p$ prime and $a\in\{0,1,2,3,5\}$
+every prime factor of $\sigma(q^a)$ is at most $p^2+p+1<g_p$ by
+factorization. For another changed base $q$, $\sigma(q^4)=11g_q$ is
+also prime to $g_p$. The ratio therefore changes. Complementation pairs
+the $\binom{m}{m/2}$ distinct choices without fixed points.
+\end{proof}
+
+The Mersenne construction \cite[Example 7]{NP} produces even inputs.
+Here one can exclude any finite set of primes. Let $B(N)$ count primitive
+pairs $a<b\le N$. Jandhyala
+\cite[Theorem 1]{Jandhyala} gives $B(N)\le N^{4/17+o(1)}$ by bounding
+the larger class of pairs with no equal positive exponent at any prime.
+
+\begin{corollary}\label{cor:pairs}
+If $g(X)\gg X/(\log X)^{60}$ for all sufficiently large $X$, then
+\[
+ B(N)\gg\frac{N^{1/124}}{(\log N)^{120}} .
+\]
+The same estimate holds if both inputs are required to be coprime to
+any fixed positive integer.
+\end{corollary}
+
+\begin{proof}
+By Lemma~\ref{lem:count} we may select $m\gg X/(\log X)^{60}$
+successful parameters at most $X$ with disjoint prime supports, after
+discarding a fixed initial interval. For each unordered pair $\{s,t\}$
+of these parameters, apply the proof of Corollary~\ref{cor:primitive}
+with two parameters. This gives the primitive pair
+$\{U_sV_t,V_sU_t\}$. Its two supports together recover $\{s,t\}$,
+so there are $\binom m2$ different pairs. Since both $U$ and $V$
+have degree $124$, both inputs are at most $C X^{248}$ for a fixed
+$C>0$. Take $X=\lfloor(N/C)^{1/248}\rfloor$. Excluding a finite
+set of primes costs only a longer initial interval.
+\end{proof}
+
+\appendix
+\section{Finite data and verification}\label{app:checks}
+\small
+
+The $824$ digits of $w_0$ are listed in order. The modulus $M$ has $1136$ digits.
+\begin{center}
+\begin{minipage}{0.97\linewidth}
+\footnotesize
+\begin{verbatim}
+25844758 19699143 78870320 40664648 37936667 02878767 79135597 70458985 86384917
+80359486 04650802 64338896 04143805 06455166 83432454 59557579 24882412 77671163
+72660958 94599710 91787725 92874889 22594429 07547515 03435953 83810970 02795058
+57865340 19796529 48354174 45270316 69518615 65043307 67546579 24218220 81671596
+34223571 32471352 27504798 26403348 83846054 04054259 16995200 60789002 61341386
+37833147 92321231 34713515 19371865 29988267 25658619 57319136 87944799 93187673
+22626983 86240269 24863736 50129986 80478901 46001944 27179995 97901033 16594665
+82434917 92406766 10696236 34729239 69718395 19502801 40195611 24364070 45897872
+19484508 74065026 50701071 17119644 87560167 19405529 05274320 06930990 69574343
+86156359 82475022 25973659 04223059 00881317 83821277 73084692 13235208 91236153
+25278537 39084609 43001694 17083591 59715294 55892753 18383004 49280646 23974421
+42063608 93711921 00064867 11747675
+\end{verbatim}
+\end{minipage}
+\end{center}
+For each primitive numerator $n_i$, use the following prime $\ell_i$ in
+the candidate order of Section~\ref{sec:local}.
+\[
+\begin{array}{ll}
+L_0&3,3,19,7,7,5,11,5,5,5,5,5,3,3\\
+L_1&3,3,17,7,7,5,7,5,5,5,5,5,3,3\\
+P_1,Q_1,\ldots,P_8,Q_8&11,11,11,11,3,3,3,3,11,7,11,7,13,13,13,13\\
+P_9,Q_9,\ldots,P_{16},Q_{16}&5,5,5,5,5,5,5,5,3,3,3,3,3,3,3,3
+\end{array}
+\]
+Check Proposition~\ref{prop:local} as follows.
+\begin{enumerate}
+\item Expand the formulas in $w$, or recover each $N_i$ from its values
+at $0,1,\ldots,8$ by interpolation. Divide the coefficient vector by
+its positive gcd $h_i$. The resulting vectors are pairwise distinct and
+$D_i\bmod h_i=0$ in every row.
+\item Reduce $n_i$ modulo $\ell_i$ and check that the leading coefficient
+survives. With $r_0=X$, compute $r_j=r_{j-1}^{\ell_i}\bmod n_i$ over
+$\mathbb F_{\ell_i}$ for $1\le j\le\lfloor\deg(n_i)/2\rfloor$.
+All $92$ monic gcds $\gcd(n_i,r_j-X)$ are $1$. A reducible row would
+have an irreducible factor of degree $j$ in this range, dividing
+$X^{\ell_i^j}-X$.
+\item Evaluate $N_i(w_0)$ by Horner's rule. Integer division by $D_i$
+has remainder zero and the gcd of the quotient with $M$ is one in
+each of the sixty rows. This verifies \eqref{eq:units} without factoring $M$.
+\end{enumerate}
+
+The \href{https://github.com/spiderduckpig/erdos-1060-conditional/tree/8829d4a16aa9fd48f28613baf6e3573de33366e1}{exact arithmetic certificate}
+also checks \eqref{eq:rho} by substituting the formal prime-power formulas,
+clearing denominators and testing $w=0,\ldots,248$. Both sides have
+degree at most $248$, so these tests suffice. No primality assertion is
+made at the test points.
+
+The \href{https://github.com/spiderduckpig/erdos-1060-lean/tree/d2d6ae887e6930d9115d6980ce1487f8b807c705}{Lean development}
+proves Theorem~\ref{thm:main}, including the finite checks and the
+negations of both \href{https://github.com/google-deepmind/formal-conjectures/blob/6fbb54f24ccc2e64dcfaffc28c58950e377110d2/FormalConjectures/ErdosProblems/1060.lean}{Formal Conjectures statements}
+under the quantitative hypotheses. It writes $w=x+256$ to give
+nonnegative coefficients. After clearing denominators it verifies the
+identity by a single evaluation at $x=2^{5500}$ and proves that every
+coefficient fits in one base-$2^{5500}$ digit. The
+\href{https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/51866056662}{mechanical verification}
+covers the main theorem. The two corollaries on primitive pairs are separate arguments.
+
+\begin{thebibliography}{99}
+\bibitem{survey}
+S.~L. Aletheia-Zomlefer, L.~Fukshansky and S.~R. Garcia,
+\href{https://arxiv.org/abs/1807.08899}{The Bateman--Horn conjecture:
+heuristics, history, and applications}, arXiv:1807.08899.
+\bibitem{BH}
+P.~T. Bateman and R.~A. Horn,
+\href{https://doi.org/10.1090/S0025-5718-1962-0148632-7}{A heuristic asymptotic formula concerning the distribution of prime numbers},
+\emph{Math. Comp.} \textbf{16} (1962), 363--367.
+\bibitem{EP}
+T.~Bloom (ed.), \href{https://www.erdosproblems.com/1060}{Erd\H{o}s problems, no.~1060}.
+\bibitem{cycles}
+cubres, \href{https://github.com/cubres/erdos-1060-research/blob/c039361f47e67e10a4672e7259e03868ed093cce/research/erdos1060_audit_20260907/inputs/erdos1060_handoff/source/chapters/bh.tex}{Why universal feedback can overcount ambiguity},
+Erd\H{o}s 1060 research archive, revision \texttt{c039361}, 2026.
+\bibitem{Guy}
+R.~K. Guy, \href{https://doi.org/10.1007/978-0-387-26677-0}{\emph{Unsolved Problems in Number Theory}},
+3rd ed., Springer, 2004, Problem B11.
+\bibitem{Jandhyala}
+V.~Jandhyala, \href{https://hexagonmath.org/abs/2612.07858v1}{Primitive solutions of $m\sigma(m)=n\sigma(n)$: counting and small supports},
+Hexagon 2612.07858v1, 25 December 2026.
+\bibitem{Kominers}
+S.~D. Kominers, \href{https://scottkom.com/assets/articles/Kominers_ksigmak.pdf}{On the number of solutions of $k\sigma(k)=n$}, Remark 4.2.
+\bibitem{Lopez}
+J.~Lopez, \href{https://github.com/Javilop/erdos-1060-divisor-fibers/blob/7be9a376c39cf50c558d77c763b17fd19553f821/paper.pdf}{A random order bound for the multiplicity of $k\sigma(k)$},
+23 December 2026, Theorem 1.
+\bibitem{NP}
+P.~Noppakaew and P.~Pongsriiam,
+\href{https://cs.uwaterloo.ca/journals/JIS/VOL26/Pongsriiam/pong43.pdf}{Product of some polynomials and arithmetic functions},
+\emph{J. Integer Seq.} \textbf{26} (2023), Article 23.9.1.
+\end{thebibliography}
+\end{document}
